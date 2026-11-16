@@ -1,0 +1,44 @@
+<section class="catalog-page">
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">Abiertas ahora</span>
+      <h1>Tiendas disponibles</h1>
+      <p>Elige una tienda para consultar sus productos activos.</p>
+    </div>
+    <span class="header-icon"><mat-icon>storefront</mat-icon></span>
+  </header>
+
+  <mat-form-field appearance="outline" class="search-field" subscriptSizing="dynamic">
+    <mat-label>Buscar por nombre o dirección</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput [value]="busqueda()" (input)="actualizarBusqueda($event)">
+  </mat-form-field>
+
+  @if (cargando()) {
+    <div class="state-card"><mat-spinner diameter="42"></mat-spinner><p>Cargando tiendas abiertas…</p></div>
+  } @else if (error()) {
+    <div class="state-card error-state">
+      <mat-icon>cloud_off</mat-icon><h2>No pudimos cargar las tiendas</h2>
+      <p>Comprueba tu conexión e inténtalo nuevamente.</p>
+      <button mat-flat-button type="button" (click)="cargarTiendas()">Reintentar</button>
+    </div>
+  } @else if (tiendasFiltradas().length === 0) {
+    <div class="state-card"><mat-icon>store_mall_directory</mat-icon><h2>No hay tiendas para mostrar</h2><p>Prueba otra búsqueda o vuelve más tarde.</p></div>
+  } @else {
+    <div class="store-grid">
+      @for (tienda of tiendasFiltradas(); track tienda.id) {
+        <article class="store-card">
+          <div class="store-visual"><mat-icon>storefront</mat-icon><span>Abierta</span></div>
+          <div class="store-copy">
+            <h2>{{ tienda.nombre }}</h2>
+            <p><mat-icon>location_on</mat-icon>{{ tienda.direccionTexto }}</p>
+            <p><mat-icon>call</mat-icon>{{ tienda.telefonoContacto }}</p>
+          </div>
+          <a mat-flat-button [routerLink]="['/tiendas', tienda.id, 'productos']">
+            Ver productos <mat-icon>arrow_forward</mat-icon>
+          </a>
+        </article>
+      }
+    </div>
+  }
+</section>

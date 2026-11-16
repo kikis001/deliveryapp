@@ -1,0 +1,26 @@
+:host { display:block; }
+.catalog-page { width:min(1280px,100%); margin:0 auto; }
+.page-header { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:24px; }
+.eyebrow { color:#0866c7; font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+h1 { margin:5px 0 6px; font-size:clamp(1.8rem,3vw,2.45rem); letter-spacing:-.04em; }
+.page-header p { margin:0; color:#687386; }
+.header-icon { display:grid; width:64px; height:64px; place-items:center; border-radius:18px; background:#eaf2ff; color:#0866c7; }
+.header-icon mat-icon { width:34px; height:34px; font-size:34px; }
+.search-field { width:min(520px,100%); margin-bottom:24px; }
+.store-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.store-card { display:flex; min-height:300px; flex-direction:column; overflow:hidden; border:1px solid #dce2eb; border-radius:20px; background:#fff; box-shadow:0 8px 24px rgba(31,48,78,.06); }
+.store-visual { position:relative; display:grid; height:112px; place-items:center; background:linear-gradient(145deg,#e7f0ff,#f5f8ff); color:#0866c7; }
+.store-visual > mat-icon { width:54px; height:54px; font-size:54px; }
+.store-visual span { position:absolute; top:14px; right:14px; padding:5px 9px; border-radius:999px; background:#dcf7ec; color:#087f5b; font-size:.72rem; font-weight:800; }
+.store-copy { flex:1; padding:20px 20px 12px; }
+.store-copy h2 { margin:0 0 13px; font-size:1.08rem; }
+.store-copy p { display:flex; align-items:flex-start; gap:8px; margin:8px 0; color:#687386; font-size:.83rem; line-height:1.4; }
+.store-copy mat-icon { width:18px; height:18px; flex:0 0 auto; font-size:18px; color:#0866c7; }
+.store-card > a { align-self:flex-start; margin:0 20px 20px; border-radius:999px; }
+.state-card { display:grid; min-height:310px; place-content:center; justify-items:center; padding:30px; border:1px dashed #cbd3df; border-radius:20px; background:#fff; text-align:center; }
+.state-card > mat-icon { width:48px; height:48px; color:#0866c7; font-size:48px; }
+.state-card h2 { margin:14px 0 4px; }
+.state-card p { margin:8px 0 16px; color:#687386; }
+.error-state > mat-icon { color:#ba1a1a; }
+@media (max-width:1050px) { .store-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:650px) { .page-header { align-items:flex-start; } .header-icon { display:none; } .store-grid { grid-template-columns:1fr; } }

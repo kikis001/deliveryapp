@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #f5f7fc;
+  color: #111827;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f5f7fc;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}

@@ -1,0 +1,87 @@
+<mat-sidenav-container class="shell-container">
+  <mat-sidenav
+    #sidenav
+    class="app-sidenav"
+    [mode]="esMovil() ? 'over' : 'side'"
+    [opened]="!esMovil()"
+  >
+    <header class="brand">
+      <span class="brand-mark"><mat-icon>local_mall</mat-icon></span>
+      <div>
+        <strong>UniDrop</strong>
+        <span>Delivery</span>
+      </div>
+    </header>
+
+    <nav class="sidenav-navigation" aria-label="Navegación principal">
+      @for (grupo of grupos; track grupo.etiqueta) {
+        <section class="nav-group">
+          <p class="nav-group-label">{{ grupo.etiqueta }}</p>
+
+          <mat-nav-list>
+            @for (item of grupo.items; track item.ruta) {
+              <a
+                mat-list-item
+                [routerLink]="item.ruta"
+                routerLinkActive="active-link"
+                [routerLinkActiveOptions]="{ exact: item.ruta === '/home' }"
+                (click)="cerrarEnMovil(sidenav)"
+              >
+                <mat-icon matListItemIcon>{{ item.icono }}</mat-icon>
+                <span matListItemTitle>{{ item.etiqueta }}</span>
+              </a>
+            }
+          </mat-nav-list>
+        </section>
+      }
+    </nav>
+
+    <footer class="sidenav-profile">
+      <button mat-button [matMenuTriggerFor]="profileMenu" class="profile-button">
+        <span class="avatar">{{ inicial }}</span>
+        <span class="profile-copy">
+          <strong>{{ sesion?.email }}</strong>
+          <small>{{ etiquetaRol }}</small>
+        </span>
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </footer>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="shell-content">
+    <mat-toolbar class="app-toolbar">
+      @if (esMovil()) {
+        <button mat-icon-button type="button" (click)="sidenav.toggle()" aria-label="Abrir menú">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+
+      <span class="toolbar-title">{{ tituloPagina() }}</span>
+      <span class="toolbar-spacer"></span>
+
+      <button mat-icon-button type="button" aria-label="Notificaciones">
+        <mat-icon>notifications_none</mat-icon>
+      </button>
+
+      <button mat-icon-button [matMenuTriggerFor]="profileMenu" aria-label="Menú del usuario">
+        <span class="toolbar-avatar">{{ inicial }}</span>
+      </button>
+    </mat-toolbar>
+
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+<mat-menu #profileMenu="matMenu" xPosition="before">
+  <div class="menu-identity" (click)="$event.stopPropagation()">
+    <strong>{{ sesion?.email }}</strong>
+    <span>{{ etiquetaRol }}</span>
+  </div>
+  <mat-divider></mat-divider>
+  <button mat-menu-item type="button" (click)="cerrarSesion()">
+    <mat-icon>logout</mat-icon>
+    <span>Cerrar sesión</span>
+  </button>
+</mat-menu>

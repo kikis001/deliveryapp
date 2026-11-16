@@ -1,0 +1,132 @@
+<section class="dashboard" [attr.data-role]="rol">
+  <header class="dashboard-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">
+        @switch (rol) {
+          @case ('CLIENTE') { Tu espacio de pedidos }
+          @case ('ADMIN_TIENDA') { Panel de administración }
+          @case ('EMPLEADO') { Área de trabajo }
+          @case ('REPARTIDOR') { Centro de reparto }
+        }
+      </span>
+
+      <h1>
+        @switch (rol) {
+          @case ('CLIENTE') { ¿Qué se te antoja hoy? }
+          @case ('ADMIN_TIENDA') { Mantén tu tienda al día }
+          @case ('EMPLEADO') { Organicemos los pedidos }
+          @case ('REPARTIDOR') { Listo para salir a ruta }
+        }
+      </h1>
+
+      <p>
+        @switch (rol) {
+          @case ('CLIENTE') { Explora tiendas abiertas y recibe tu pedido donde estés. }
+          @case ('ADMIN_TIENDA') { Controla pedidos, catálogo, horarios y equipo desde un solo lugar. }
+          @case ('EMPLEADO') { Revisa las tareas activas y mantén actualizado el catálogo. }
+          @case ('REPARTIDOR') { Consulta entregas disponibles y administra tus recorridos. }
+        }
+      </p>
+
+      @if (rol === 'CLIENTE') {
+        <a mat-flat-button routerLink="/tiendas" class="hero-action">
+          <mat-icon>storefront</mat-icon>
+          Ver tiendas abiertas
+        </a>
+      }
+
+      @if (rol === 'REPARTIDOR') {
+        <button mat-flat-button type="button" class="hero-action" (click)="alternarDisponibilidad()">
+          <mat-icon>{{ disponible() ? 'pause_circle' : 'play_circle' }}</mat-icon>
+          {{ disponible() ? 'Pausar disponibilidad' : 'Comenzar a repartir' }}
+        </button>
+      }
+    </div>
+
+    <div class="hero-illustration" aria-hidden="true">
+      <span class="hero-icon">
+        <mat-icon>
+          @switch (rol) {
+            @case ('CLIENTE') { local_mall }
+            @case ('ADMIN_TIENDA') { storefront }
+            @case ('EMPLEADO') { room_service }
+            @case ('REPARTIDOR') { delivery_dining }
+          }
+        </mat-icon>
+      </span>
+    </div>
+  </header>
+
+  <section class="quick-section">
+    <div class="section-heading">
+      <span>Accesos rápidos</span>
+      <h2>Funciones principales</h2>
+    </div>
+
+    <div class="quick-grid">
+      @for (accion of acciones; track accion.ruta) {
+        <a class="quick-card" [routerLink]="accion.ruta">
+          <span class="quick-icon"><mat-icon>{{ accion.icono }}</mat-icon></span>
+          <div>
+            <h3>{{ accion.titulo }}</h3>
+            <p>{{ accion.descripcion }}</p>
+          </div>
+          <mat-icon class="quick-arrow">arrow_forward</mat-icon>
+        </a>
+      }
+    </div>
+  </section>
+
+  <section class="workspace-card">
+    @switch (rol) {
+      @case ('CLIENTE') {
+        <div class="workspace-heading">
+          <span class="workspace-icon"><mat-icon>shopping_bag</mat-icon></span>
+          <div><h2>Pedido actual</h2><p>Aquí aparecerá el seguimiento de tu próxima entrega.</p></div>
+        </div>
+        <div class="empty-inline">
+          <mat-icon>receipt_long</mat-icon><span>No tienes pedidos activos.</span>
+          <a mat-stroked-button routerLink="/tiendas">Explorar tiendas</a>
+        </div>
+      }
+
+      @case ('ADMIN_TIENDA') {
+        <div class="workspace-heading">
+          <span class="workspace-icon"><mat-icon>monitoring</mat-icon></span>
+          <div><h2>Operación de hoy</h2><p>El flujo de pedidos aparecerá cuando conectes el módulo de operación.</p></div>
+        </div>
+        <div class="status-grid">
+          <div><mat-icon>notifications_active</mat-icon><strong>Nuevos</strong><span>Por confirmar</span></div>
+          <div><mat-icon>skillet</mat-icon><strong>Preparando</strong><span>En cocina</span></div>
+          <div><mat-icon>package_2</mat-icon><strong>Listos</strong><span>Para entregar</span></div>
+        </div>
+      }
+
+      @case ('EMPLEADO') {
+        <div class="workspace-heading">
+          <span class="workspace-icon"><mat-icon>task_alt</mat-icon></span>
+          <div><h2>Cola de trabajo</h2><p>Los pedidos asignados aparecerán ordenados por prioridad.</p></div>
+        </div>
+        <div class="empty-inline">
+          <mat-icon>done_all</mat-icon><span>No hay tareas pendientes en este momento.</span>
+          <a mat-stroked-button routerLink="/pedidos">Ver pedidos</a>
+        </div>
+      }
+
+      @case ('REPARTIDOR') {
+        <div class="workspace-heading">
+          <span class="workspace-icon"><mat-icon>route</mat-icon></span>
+          <div><h2>Estado de reparto</h2><p>Activa tu disponibilidad para recibir entregas cercanas.</p></div>
+          <span class="availability" [class.online]="disponible()">
+            <span></span>{{ disponible() ? 'Disponible' : 'No disponible' }}
+          </span>
+        </div>
+        <div class="empty-inline">
+          <mat-icon>explore</mat-icon>
+          <span>{{ disponible() ? 'Buscando entregas cercanas…' : 'Tu búsqueda está pausada.' }}</span>
+          <a mat-stroked-button routerLink="/entregas/disponibles">Ver disponibles</a>
+        </div>
+      }
+    }
+  </section>
+</section>

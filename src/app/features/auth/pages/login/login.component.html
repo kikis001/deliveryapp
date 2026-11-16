@@ -1,0 +1,132 @@
+<main class="login-page">
+  <section class="login-shell">
+    <aside class="campus-panel">
+      <div class="brand">
+        <span class="brand-icon"><mat-icon>local_mall</mat-icon></span>
+        <span>
+          <strong>DeliveryApp</strong>
+          <small>Campus delivery</small>
+        </span>
+      </div>
+
+      <div class="campus-copy">
+        <h1>Tus antojos, copias y materiales directo a tu salón o banca.</h1>
+        <p>
+          Pide de las cafeterías universitarias, papelerías o farmacia del
+          campus y recíbelo de manos de otro estudiante en minutos.
+        </p>
+      </div>
+
+      <div class="campus-stats">
+        <div>
+          <mat-icon>bolt</mat-icon>
+          <span><small>Tiempo promedio en campus</small><strong>12 - 18 minutos</strong></span>
+        </div>
+        <div>
+          <mat-icon>school</mat-icon>
+          <span><small>Acceso seguro</small><strong>Cuenta protegida</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="login-content">
+      <div class="portal-badge">Portal Universitario</div>
+      <h2>Iniciar sesión</h2>
+      <p class="login-description">
+        Ingresa con tu cuenta para pedir, entregar o administrar tu local.
+      </p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="iniciarSesion()">
+        <mat-form-field appearance="outline">
+          <mat-label>Correo electrónico</mat-label>
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="correo@ejemplo.com"
+          >
+          <mat-icon matSuffix>alternate_email</mat-icon>
+          <mat-hint>Usa el correo con el que creaste tu cuenta</mat-hint>
+
+          @if (loginForm.controls.email.hasError('required')) {
+            <mat-error>El correo es obligatorio</mat-error>
+          } @else if (loginForm.controls.email.hasError('email')) {
+            <mat-error>Escribe un correo válido</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <input
+            matInput
+            [type]="ocultarContrasena() ? 'password' : 'text'"
+            formControlName="contrasena"
+            autocomplete="current-password"
+          >
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="alternarContrasena()"
+            [attr.aria-label]="ocultarContrasena() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+          >
+            <mat-icon>
+              {{ ocultarContrasena() ? 'visibility' : 'visibility_off' }}
+            </mat-icon>
+          </button>
+
+          @if (loginForm.controls.contrasena.hasError('required')) {
+            <mat-error>La contraseña es obligatoria</mat-error>
+          }
+        </mat-form-field>
+
+        <fieldset class="access-mode">
+          <legend>Modo de ingreso rápido</legend>
+          <div class="mode-selector">
+            <button
+              type="button"
+              [class.active]="loginForm.controls.modoIngreso.value === 'CLIENTE'"
+              (click)="seleccionarModo('CLIENTE')"
+            >
+              <mat-icon>school</mat-icon>
+              Estudiante / Cliente
+            </button>
+            <button
+              type="button"
+              [class.active]="loginForm.controls.modoIngreso.value === 'REPARTIDOR'"
+              (click)="seleccionarModo('REPARTIDOR')"
+            >
+              <mat-icon>pedal_bike</mat-icon>
+              Socio repartidor
+            </button>
+          </div>
+        </fieldset>
+
+        <div class="login-options">
+          <mat-checkbox formControlName="recordarSesion">
+            Mantener sesión iniciada
+          </mat-checkbox>
+          <button type="button" class="link-button">¿Olvidaste tu contraseña?</button>
+        </div>
+
+        <button
+          class="login-button"
+          mat-flat-button
+          type="submit"
+          [disabled]="enviando()"
+        >
+          <mat-icon>login</mat-icon>
+          {{ enviando() ? 'Iniciando...' : 'Iniciar sesión en el campus' }}
+        </button>
+      </form>
+
+      <div class="register-divider"><span>¿Nuevo en DeliveryApp?</span></div>
+
+      <a class="register-button" mat-stroked-button routerLink="/auth/registro">
+        <mat-icon>person_add</mat-icon>
+        Crear cuenta
+      </a>
+    </section>
+  </section>
+</main>

@@ -1,0 +1,25 @@
+<section class="products-page">
+  <a mat-button routerLink="/tiendas" class="back-link"><mat-icon>arrow_back</mat-icon>Volver a tiendas</a>
+  <header><div><span>Catálogo</span><h1>Productos disponibles</h1><p>Selecciona tus productos para preparar el pedido.</p></div><mat-icon>restaurant_menu</mat-icon></header>
+
+  @if (cargando()) {
+    <div class="state-card"><mat-spinner diameter="42"></mat-spinner><p>Cargando productos…</p></div>
+  } @else if (error()) {
+    <div class="state-card"><mat-icon>cloud_off</mat-icon><h2>No pudimos cargar los productos</h2><button mat-flat-button type="button" (click)="cargarProductos()">Reintentar</button></div>
+  } @else if (productos().length === 0) {
+    <div class="state-card"><mat-icon>inventory_2</mat-icon><h2>Esta tienda no tiene productos activos</h2><p>Vuelve más tarde para consultar novedades.</p></div>
+  } @else {
+    <div class="product-grid">
+      @for (producto of productos(); track producto.id) {
+        <article class="product-card">
+          <div class="product-image">
+            @if (producto.urlImagen) { <img [src]="producto.urlImagen" [alt]="producto.nombre"> }
+            @else { <mat-icon>lunch_dining</mat-icon> }
+          </div>
+          <div class="product-copy"><h2>{{ producto.nombre }}</h2><p>{{ producto.descripcion || 'Sin descripción disponible.' }}</p><strong>{{ producto.precioActual | currency:'MXN':'symbol-narrow':'1.2-2' }}</strong></div>
+          <button mat-flat-button type="button" (click)="agregarProducto(producto)"><mat-icon>add_shopping_cart</mat-icon>Agregar</button>
+        </article>
+      }
+    </div>
+  }
+</section>
