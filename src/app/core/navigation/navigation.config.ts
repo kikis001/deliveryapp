@@ -18,6 +18,7 @@ export const NAVEGACION_POR_ROL: Record<RolUsuario, NavigationGroup[]> = {
       items: [
         { etiqueta: 'Inicio', icono: 'home', ruta: '/home' },
         { etiqueta: 'Tiendas', icono: 'storefront', ruta: '/tiendas' },
+        { etiqueta: 'Mi carrito', icono: 'shopping_cart', ruta: '/checkout' },
       ],
     },
     {
@@ -26,6 +27,7 @@ export const NAVEGACION_POR_ROL: Record<RolUsuario, NavigationGroup[]> = {
         { etiqueta: 'Mis pedidos', icono: 'receipt_long', ruta: '/pedidos' },
         { etiqueta: 'Direcciones', icono: 'location_on', ruta: '/direcciones' },
         { etiqueta: 'Pagos y saldo', icono: 'account_balance_wallet', ruta: '/pagos' },
+        { etiqueta: 'Mi perfil', icono: 'person', ruta: '/perfil' },
       ],
     },
   ],
@@ -36,6 +38,7 @@ export const NAVEGACION_POR_ROL: Record<RolUsuario, NavigationGroup[]> = {
         { etiqueta: 'Resumen', icono: 'dashboard', ruta: '/home' },
         { etiqueta: 'Pedidos', icono: 'receipt_long', ruta: '/pedidos' },
         { etiqueta: 'Productos', icono: 'inventory_2', ruta: '/productos' },
+        { etiqueta: 'Reportes', icono: 'assessment', ruta: '/reportes' },
       ],
     },
     {
@@ -85,5 +88,5 @@ export const ETIQUETAS_ROL: Record<RolUsuario, string> = {
   CLIENTE: 'Cliente',
   ADMIN_TIENDA: 'Administrador de tienda',
   EMPLEADO: 'Empleado',
-  REPARTIDOR: 'Repartidor',
+  REPARTIDOR: 'Repartidor (Estudiante)',
 };

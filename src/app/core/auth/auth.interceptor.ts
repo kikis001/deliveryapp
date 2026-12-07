@@ -11,10 +11,11 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const router = inject(Router);
 
   const perteneceAlBackend = request.url.startsWith(environment.api.baseUrl);
-  const esAutenticacion = request.url.includes('/autenticacion/');
-  const token = perteneceAlBackend && !esAutenticacion
-    ? tokenStorage.obtener()
-    : null;
+  const esPublica =
+    request.url.includes('/auth/') ||
+    request.url.includes('/autenticacion/') ||
+    request.url.endsWith('/zona');
+  const token = perteneceAlBackend && !esPublica ? tokenStorage.obtener() : null;
 
   const solicitud = token
     ? request.clone({
@@ -28,7 +29,6 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
         tokenStorage.eliminar();
         void router.navigate(['/auth/login']);
       }
-
       return throwError(() => error);
     }),
   );

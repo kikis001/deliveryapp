@@ -19,6 +19,7 @@ export interface SesionUsuario {
   id: number;
   email: string;
   rol: RolUsuario;
+  tiendaId: number | null;
   expiraEn: number;
 }
 
@@ -26,5 +27,6 @@ export interface JwtPayload {
   uid?: number;
   sub?: string;
   rol?: unknown;
+  tiendaId?: number;
   exp?: number;
 }

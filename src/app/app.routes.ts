@@ -3,11 +3,6 @@ import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth.guard';
 import { roleGuard } from './core/auth/role.guard';
 
-const workspace = () =>
-  import('./features/workspace/pages/workspace/workspace.component').then(
-    (m) => m.WorkspaceComponent,
-  );
-
 export const routes: Routes = [
   {
     path: 'auth',
@@ -42,143 +37,151 @@ export const routes: Routes = [
       },
       {
         path: 'tiendas/:tiendaId/productos',
-        title: 'Productos',
+        title: 'Productos de la tienda',
         canActivate: [roleGuard],
         data: { roles: ['CLIENTE'] },
         loadComponent: () =>
-          import('./features/catalogo/pages/productos-tienda/productos-tienda.component').then(
-            (m) => m.ProductosTiendaComponent,
+          import(
+            './features/catalogo/pages/productos-tienda/productos-tienda.component'
+          ).then((m) => m.ProductosTiendaComponent),
+      },
+      {
+        path: 'checkout',
+        title: 'Finalizar pedido',
+        canActivate: [roleGuard],
+        data: { roles: ['CLIENTE'] },
+        loadComponent: () =>
+          import('./features/carrito/pages/checkout/checkout.component').then(
+            (m) => m.CheckoutComponent,
           ),
       },
       {
         path: 'pedidos',
         title: 'Pedidos',
         canActivate: [roleGuard],
-        data: {
-          roles: ['CLIENTE', 'ADMIN_TIENDA', 'EMPLEADO'],
-          titulo: 'Pedidos',
-          descripcion: 'Consulta y administra el estado de los pedidos.',
-          icono: 'receipt_long',
-          vacioTitulo: 'No hay pedidos para mostrar',
-          vacioDescripcion: 'Los pedidos aparecerán aquí cuando exista actividad.',
-        },
-        loadComponent: workspace,
+        data: { roles: ['CLIENTE', 'ADMIN_TIENDA', 'EMPLEADO'] },
+        loadComponent: () =>
+          import(
+            './features/pedidos/pages/pedidos-lista/pedidos-lista.component'
+          ).then((m) => m.PedidosListaComponent),
+      },
+      {
+        path: 'pedidos/:pedidoId',
+        title: 'Seguimiento de pedido',
+        canActivate: [roleGuard],
+        data: { roles: ['CLIENTE', 'ADMIN_TIENDA', 'EMPLEADO', 'REPARTIDOR'] },
+        loadComponent: () =>
+          import(
+            './features/pedidos/pages/pedido-detalle/pedido-detalle.component'
+          ).then((m) => m.PedidoDetalleComponent),
       },
       {
         path: 'direcciones',
-        title: 'Direcciones',
+        title: 'Mis direcciones',
         canActivate: [roleGuard],
-        data: {
-          roles: ['CLIENTE'], titulo: 'Mis direcciones',
-          descripcion: 'Administra los lugares donde recibes tus pedidos.', icono: 'location_on',
-          accion: 'Nueva dirección', accionIcono: 'add_location',
-          vacioTitulo: 'Aún no tienes direcciones', vacioDescripcion: 'Agrega una dirección para agilizar tus próximos pedidos.',
-        },
-        loadComponent: workspace,
+        data: { roles: ['CLIENTE'] },
+        loadComponent: () =>
+          import(
+            './features/direcciones/pages/direcciones/direcciones.component'
+          ).then((m) => m.DireccionesComponent),
       },
       {
         path: 'pagos',
         title: 'Pagos y saldo',
         canActivate: [roleGuard],
-        data: {
-          roles: ['CLIENTE'], titulo: 'Pagos y saldo',
-          descripcion: 'Consulta movimientos, cargos y abonos de tu cuenta.', icono: 'account_balance_wallet',
-          vacioTitulo: 'No hay movimientos registrados', vacioDescripcion: 'Tus movimientos de deuda y pagos aparecerán aquí.',
-        },
-        loadComponent: workspace,
+        data: { roles: ['CLIENTE'] },
+        loadComponent: () =>
+          import('./features/cuenta/pages/pagos/pagos.component').then(
+            (m) => m.PagosComponent,
+          ),
       },
       {
         path: 'productos',
-        title: 'Productos',
+        title: 'Productos de mi tienda',
         canActivate: [roleGuard],
-        data: {
-          roles: ['ADMIN_TIENDA', 'EMPLEADO'], titulo: 'Productos',
-          descripcion: 'Administra el catálogo y la disponibilidad de la tienda.', icono: 'inventory_2',
-          accion: 'Nuevo producto', accionIcono: 'add_box',
-          vacioTitulo: 'No hay productos registrados', vacioDescripcion: 'Crea el primer producto para comenzar tu catálogo.',
-        },
-        loadComponent: workspace,
+        data: { roles: ['ADMIN_TIENDA', 'EMPLEADO'] },
+        loadComponent: () =>
+          import(
+            './features/tienda-admin/pages/productos-gestion/productos-gestion.component'
+          ).then((m) => m.ProductosGestionComponent),
       },
       {
         path: 'horarios',
-        title: 'Horarios',
+        title: 'Horarios de atención',
         canActivate: [roleGuard],
-        data: {
-          roles: ['ADMIN_TIENDA'], titulo: 'Horarios de atención',
-          descripcion: 'Configura los días y horas en que tu tienda está disponible.', icono: 'schedule',
-          accion: 'Editar horarios', accionIcono: 'edit_calendar',
-          vacioTitulo: 'Configura tus horarios', vacioDescripcion: 'Los horarios determinan cuándo aparece abierta tu tienda.',
-        },
-        loadComponent: workspace,
+        data: { roles: ['ADMIN_TIENDA'] },
+        loadComponent: () =>
+          import(
+            './features/tienda-admin/pages/horarios-gestion/horarios-gestion.component'
+          ).then((m) => m.HorariosGestionComponent),
       },
       {
         path: 'empleados',
         title: 'Empleados',
         canActivate: [roleGuard],
-        data: {
-          roles: ['ADMIN_TIENDA'], titulo: 'Equipo de trabajo',
-          descripcion: 'Administra los empleados asignados a tu tienda.', icono: 'groups',
-          accion: 'Agregar empleado', accionIcono: 'person_add',
-          vacioTitulo: 'No hay empleados asignados', vacioDescripcion: 'Agrega personas para colaborar en la operación.',
-        },
-        loadComponent: workspace,
+        data: { roles: ['ADMIN_TIENDA'] },
+        loadComponent: () =>
+          import(
+            './features/tienda-admin/pages/empleados-gestion/empleados-gestion.component'
+          ).then((m) => m.EmpleadosGestionComponent),
+      },
+      {
+        path: 'reportes',
+        title: 'Reportes de la tienda',
+        canActivate: [roleGuard],
+        data: { roles: ['ADMIN_TIENDA'] },
+        loadComponent: () =>
+          import(
+            './features/tienda-admin/pages/reportes-tienda/reportes-tienda.component'
+          ).then((m) => m.ReportesTiendaComponent),
       },
       {
         path: 'configuracion',
-        title: 'Mi tienda',
+        title: 'Configuración de la tienda',
         canActivate: [roleGuard],
-        data: {
-          roles: ['ADMIN_TIENDA'], titulo: 'Configuración de la tienda',
-          descripcion: 'Actualiza datos de contacto, ubicación y disponibilidad.', icono: 'tune',
-          accion: 'Editar tienda', accionIcono: 'edit',
-          vacioTitulo: 'Información de la tienda', vacioDescripcion: 'Aquí podrás editar la información pública de tu tienda.',
-        },
-        loadComponent: workspace,
+        data: { roles: ['ADMIN_TIENDA'] },
+        loadComponent: () =>
+          import(
+            './features/tienda-admin/pages/mi-tienda/mi-tienda.component'
+          ).then((m) => m.MiTiendaComponent),
       },
       {
         path: 'entregas/disponibles',
         title: 'Entregas disponibles',
         canActivate: [roleGuard],
-        data: {
-          roles: ['REPARTIDOR'], titulo: 'Entregas disponibles',
-          descripcion: 'Consulta pedidos cercanos listos para ser recogidos.', icono: 'near_me',
-          vacioTitulo: 'No hay entregas disponibles', vacioDescripcion: 'Las nuevas oportunidades aparecerán automáticamente.',
-        },
-        loadComponent: workspace,
+        data: { roles: ['REPARTIDOR'] },
+        loadComponent: () =>
+          import(
+            './features/reparto/pages/entregas-disponibles/entregas-disponibles.component'
+          ).then((m) => m.EntregasDisponiblesComponent),
       },
       {
         path: 'entregas/mias',
         title: 'Mis entregas',
         canActivate: [roleGuard],
-        data: {
-          roles: ['REPARTIDOR'], titulo: 'Mis entregas',
-          descripcion: 'Administra recorridos activos y consulta tu historial.', icono: 'delivery_dining',
-          vacioTitulo: 'No tienes entregas asignadas', vacioDescripcion: 'Acepta una entrega disponible para comenzar una ruta.',
-        },
-        loadComponent: workspace,
+        data: { roles: ['REPARTIDOR'] },
+        loadComponent: () =>
+          import(
+            './features/reparto/pages/mis-entregas/mis-entregas.component'
+          ).then((m) => m.MisEntregasComponent),
       },
       {
         path: 'ganancias',
         title: 'Ganancias',
         canActivate: [roleGuard],
-        data: {
-          roles: ['REPARTIDOR'], titulo: 'Ganancias',
-          descripcion: 'Consulta ingresos y movimientos relacionados con tus entregas.', icono: 'payments',
-          vacioTitulo: 'Aún no hay ganancias registradas', vacioDescripcion: 'Los ingresos aparecerán al completar entregas.',
-        },
-        loadComponent: workspace,
+        data: { roles: ['REPARTIDOR'] },
+        loadComponent: () =>
+          import('./features/reparto/pages/ganancias/ganancias.component').then(
+            (m) => m.GananciasComponent,
+          ),
       },
       {
         path: 'perfil',
         title: 'Mi perfil',
-        canActivate: [roleGuard],
-        data: {
-          roles: ['REPARTIDOR'], titulo: 'Mi perfil',
-          descripcion: 'Consulta y actualiza tus datos personales.', icono: 'person',
-          accion: 'Editar perfil', accionIcono: 'edit',
-          vacioTitulo: 'Información personal', vacioDescripcion: 'Aquí podrás administrar la información de tu cuenta.',
-        },
-        loadComponent: workspace,
+        loadComponent: () =>
+          import('./features/cuenta/pages/perfil/perfil.component').then(
+            (m) => m.PerfilComponent,
+          ),
       },
       { path: '', pathMatch: 'full', redirectTo: 'home' },
       { path: '**', redirectTo: 'home' },

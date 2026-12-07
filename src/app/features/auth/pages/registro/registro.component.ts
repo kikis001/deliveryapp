@@ -16,6 +16,10 @@ import { Router, RouterLink } from '@angular/router';
 import { finalize, map, switchMap } from 'rxjs';
 
 import { MaterialModule } from '../../../../shared/material/material.module';
+import {
+  MapaSelectorComponent,
+  SeleccionMapa,
+} from '../../../../shared/ui/mapa-selector/mapa-selector.component';
 import { RegistroErrorDialogComponent } from '../../components/registro-error-dialog/registro-error-dialog.component';
 import { RolRegistro } from '../../models/auth.models';
 import { AuthApiService } from '../../services/auth-api.service';
@@ -50,7 +54,7 @@ const TELEFONO_MEXICANO = /^\d{2} \d{4} \d{4}$/;
 
 @Component({
   selector: 'app-registro',
-  imports: [MaterialModule, ReactiveFormsModule, RouterLink],
+  imports: [MaterialModule, ReactiveFormsModule, RouterLink, MapaSelectorComponent],
   templateUrl: './registro.component.html',
   styleUrl: './registro.component.css',
 })
@@ -65,6 +69,28 @@ export class RegistroComponent {
   readonly ocultarContrasena = signal(true);
   readonly ocultarConfirmacion = signal(true);
   readonly enviando = signal(false);
+  readonly fueraDeZona = signal(false);
+
+  alSeleccionarMapaTienda(seleccion: SeleccionMapa): void {
+    this.tienda.controls.latitud.setValue(String(seleccion.latitud));
+    this.tienda.controls.longitud.setValue(String(seleccion.longitud));
+    this.tienda.controls.latitud.markAsTouched();
+    this.tienda.controls.longitud.markAsTouched();
+    this.fueraDeZona.set(!seleccion.dentroDeZona);
+    if (!seleccion.dentroDeZona) {
+      this.tienda.controls.latitud.setErrors({ fueraDeZona: true });
+    }
+  }
+
+  get latitudTiendaNum(): number | null {
+    const v = this.tienda.controls.latitud.value;
+    return v !== '' ? Number(v) : null;
+  }
+
+  get longitudTiendaNum(): number | null {
+    const v = this.tienda.controls.longitud.value;
+    return v !== '' ? Number(v) : null;
+  }
 
   readonly diasSemana = [
     { valor: 1, etiqueta: 'Lunes' },
@@ -285,6 +311,7 @@ export class RegistroComponent {
         },
         error: (respuesta) => {
           const mensaje =
+            respuesta.error?.detail ??
             respuesta.error?.mensaje ??
             respuesta.error?.error ??
             'No fue posible crear la cuenta';

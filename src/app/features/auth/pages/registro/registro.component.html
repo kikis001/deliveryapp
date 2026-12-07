@@ -62,7 +62,7 @@
                     {{ tipoCuenta.controls.rol.value === 'REPARTIDOR' ? 'check_circle' : 'radio_button_unchecked' }}
                   </mat-icon>
                   <strong>Repartidor</strong>
-                  <small>Entrega pedidos y administra tus entregas.</small>
+                  <small>Ideal para estudiantes: elige pedidos cercanos y genera ingresos.</small>
                 </button>
 
                 <button
@@ -303,29 +303,30 @@
                     }
                   </mat-form-field>
 
-                  <div class="field-grid">
-                    <mat-form-field appearance="outline">
-                      <mat-label>Latitud</mat-label>
-                      <input matInput type="number" step="0.00000001" formControlName="latitud">
-                      <mat-hint>Entre -90 y 90</mat-hint>
-                      @if (tienda.controls.latitud.hasError('required')) {
-                        <mat-error>La latitud es obligatoria</mat-error>
-                      } @else if (tienda.controls.latitud.invalid) {
-                        <mat-error>La latitud debe estar entre -90 y 90</mat-error>
-                      }
-                    </mat-form-field>
-
-                    <mat-form-field appearance="outline">
-                      <mat-label>Longitud</mat-label>
-                      <input matInput type="number" step="0.00000001" formControlName="longitud">
-                      <mat-hint>Entre -180 y 180</mat-hint>
-                      @if (tienda.controls.longitud.hasError('required')) {
-                        <mat-error>La longitud es obligatoria</mat-error>
-                      } @else if (tienda.controls.longitud.invalid) {
-                        <mat-error>La longitud debe estar entre -180 y 180</mat-error>
-                      }
-                    </mat-form-field>
+                  <div class="schedule-heading">
+                    <div>
+                      <h3>Ubicación en zona FES Aragón (máx. 8 km)</h3>
+                      <p>Haz clic en el mapa dentro del círculo azul para ubicar tu local.</p>
+                    </div>
                   </div>
+
+                  <app-mapa-selector
+                    [latitud]="latitudTiendaNum"
+                    [longitud]="longitudTiendaNum"
+                    altura="300px"
+                    (coordenadasSeleccionadas)="alSeleccionarMapaTienda($event)"
+                  />
+
+                  @if (fueraDeZona()) {
+                    <p class="form-error">
+                      El local debe ubicarse dentro del radio de 8 km alrededor de la FES Aragón.
+                    </p>
+                  } @else if (
+                    (tienda.controls.latitud.invalid && tienda.controls.latitud.touched) ||
+                    (tienda.controls.longitud.invalid && tienda.controls.longitud.touched)
+                  ) {
+                    <p class="form-error">Selecciona la ubicación del local en el mapa.</p>
+                  }
 
                   <div class="schedule-heading">
                     <div>

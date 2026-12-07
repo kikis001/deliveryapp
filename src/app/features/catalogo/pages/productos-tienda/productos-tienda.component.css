@@ -1,11 +1,14 @@
 :host { display:block; }
 .products-page { width:min(1280px,100%); margin:0 auto; }
 .back-link { margin:0 0 16px -12px; }
-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
 header span { color:#0866c7; font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
 header h1 { margin:5px 0; font-size:clamp(1.8rem,3vw,2.4rem); letter-spacing:-.04em; }
 header p { margin:0; color:#687386; }
 header > mat-icon { width:50px; height:50px; color:#0866c7; font-size:50px; }
+.cart-banner { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 20px; margin-bottom:22px; border-radius:16px; background:#eaf2ff; border:1px solid #bfdbfe; flex-wrap:wrap; }
+.cart-banner strong { display:block; color:#0f172a; }
+.cart-banner span { font-size:.88rem; color:#1e40af; font-weight:600; }
 .product-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
 .product-card { display:flex; flex-direction:column; overflow:hidden; border:1px solid #dce2eb; border-radius:20px; background:#fff; box-shadow:0 8px 24px rgba(31,48,78,.06); }
 .product-image { display:grid; height:180px; place-items:center; overflow:hidden; background:#edf3fc; color:#0866c7; }
@@ -14,8 +17,12 @@ header > mat-icon { width:50px; height:50px; color:#0866c7; font-size:50px; }
 .product-copy { flex:1; padding:20px; }
 .product-copy h2 { margin:0 0 7px; font-size:1.05rem; }
 .product-copy p { min-height:42px; margin:0 0 14px; color:#687386; font-size:.84rem; line-height:1.45; }
+.price-stock { display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .product-copy strong { color:#073d77; font-size:1.1rem; }
+.stock-pill { padding:3px 9px; border-radius:999px; font-size:.75rem; font-weight:700; background:#dcfce7; color:#15803d; }
+.stock-pill.agotado { background:#fee2e2; color:#b91c1c; }
 .product-card > button { margin:0 20px 20px; border-radius:999px; }
+.qty-row { display:flex; align-items:center; justify-content:center; gap:12px; margin:0 20px 16px; padding:4px; border-radius:999px; background:#f1f5f9; }
 .state-card { display:grid; min-height:320px; place-content:center; justify-items:center; padding:30px; border:1px dashed #cbd3df; border-radius:20px; background:#fff; text-align:center; }
 .state-card > mat-icon { width:48px; height:48px; color:#0866c7; font-size:48px; }
 .state-card h2 { margin:14px 0 8px; }

@@ -16,6 +16,7 @@ import {
   ETIQUETAS_ROL,
   NAVEGACION_POR_ROL,
 } from '../../core/navigation/navigation.config';
+import { CartStore } from '../../features/carrito/store/cart.store';
 import { MaterialModule } from '../../shared/material/material.module';
 
 @Component({
@@ -34,6 +35,7 @@ export class AppShellComponent {
   private readonly tokenStorage = inject(TokenStorageService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  readonly cart = inject(CartStore);
 
   readonly sesion = this.tokenStorage.obtenerSesion();
   readonly grupos = this.sesion

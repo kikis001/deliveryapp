@@ -51,6 +51,12 @@ export class TokenStorageService {
       id: payload.uid,
       email: payload.sub,
       rol: payload.rol,
+      tiendaId:
+        typeof payload.tiendaId === 'number' &&
+        Number.isSafeInteger(payload.tiendaId) &&
+        payload.tiendaId > 0
+          ? payload.tiendaId
+          : null,
       expiraEn: payload.exp,
     };
   }

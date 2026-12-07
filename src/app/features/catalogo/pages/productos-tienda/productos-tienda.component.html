@@ -1,11 +1,32 @@
 <section class="products-page">
   <a mat-button routerLink="/tiendas" class="back-link"><mat-icon>arrow_back</mat-icon>Volver a tiendas</a>
-  <header><div><span>Catálogo</span><h1>Productos disponibles</h1><p>Selecciona tus productos para preparar el pedido.</p></div><mat-icon>restaurant_menu</mat-icon></header>
+
+  <header>
+    <div>
+      <span>Catálogo</span>
+      <h1>{{ tienda()?.nombre || 'Productos disponibles' }}</h1>
+      <p>{{ tienda()?.direccionTexto || 'Selecciona tus productos para armar tu pedido.' }}</p>
+    </div>
+    <mat-icon>restaurant_menu</mat-icon>
+  </header>
+
+  @if (!cart.estaVacio() && cart.tiendaId() === tiendaId) {
+    <div class="cart-banner">
+      <div>
+        <strong>{{ cart.totalArticulos() }} artículo(s) en tu carrito</strong>
+        <span>Subtotal: {{ cart.subtotal() | currency:'MXN':'symbol-narrow':'1.2-2' }}</span>
+      </div>
+      <a mat-flat-button routerLink="/checkout">
+        <mat-icon>shopping_cart_checkout</mat-icon>
+        Finalizar pedido
+      </a>
+    </div>
+  }
 
   @if (cargando()) {
     <div class="state-card"><mat-spinner diameter="42"></mat-spinner><p>Cargando productos…</p></div>
   } @else if (error()) {
-    <div class="state-card"><mat-icon>cloud_off</mat-icon><h2>No pudimos cargar los productos</h2><button mat-flat-button type="button" (click)="cargarProductos()">Reintentar</button></div>
+    <div class="state-card"><mat-icon>cloud_off</mat-icon><h2>No pudimos cargar los productos</h2><button mat-flat-button type="button" (click)="cargarDatos()">Reintentar</button></div>
   } @else if (productos().length === 0) {
     <div class="state-card"><mat-icon>inventory_2</mat-icon><h2>Esta tienda no tiene productos activos</h2><p>Vuelve más tarde para consultar novedades.</p></div>
   } @else {
@@ -16,8 +37,43 @@
             @if (producto.urlImagen) { <img [src]="producto.urlImagen" [alt]="producto.nombre"> }
             @else { <mat-icon>lunch_dining</mat-icon> }
           </div>
-          <div class="product-copy"><h2>{{ producto.nombre }}</h2><p>{{ producto.descripcion || 'Sin descripción disponible.' }}</p><strong>{{ producto.precioActual | currency:'MXN':'symbol-narrow':'1.2-2' }}</strong></div>
-          <button mat-flat-button type="button" (click)="agregarProducto(producto)"><mat-icon>add_shopping_cart</mat-icon>Agregar</button>
+          <div class="product-copy">
+            <h2>{{ producto.nombre }}</h2>
+            <p>{{ producto.descripcion || 'Sin descripción disponible.' }}</p>
+            <div class="price-stock">
+              <strong>{{ producto.precioActual | currency:'MXN':'symbol-narrow':'1.2-2' }}</strong>
+              <span class="stock-pill" [class.agotado]="producto.stock <= 0">
+                {{ producto.stock <= 0 ? 'Agotado' : 'Disponibles: ' + producto.stock }}
+              </span>
+            </div>
+          </div>
+
+          @if (cart.tiendaId() === tiendaId && cart.cantidadDeProducto(producto.id) > 0) {
+            <div class="qty-row">
+              <button mat-icon-button type="button" (click)="cambiarCantidad(producto.id, -1)">
+                <mat-icon>remove_circle_outline</mat-icon>
+              </button>
+              <strong>{{ cart.cantidadDeProducto(producto.id) }}</strong>
+              <button
+                mat-icon-button
+                type="button"
+                [disabled]="cart.cantidadDeProducto(producto.id) >= producto.stock"
+                (click)="cambiarCantidad(producto.id, 1)"
+              >
+                <mat-icon>add_circle_outline</mat-icon>
+              </button>
+            </div>
+          } @else {
+            <button
+              mat-flat-button
+              type="button"
+              [disabled]="producto.stock <= 0"
+              (click)="agregarProducto(producto)"
+            >
+              <mat-icon>{{ producto.stock <= 0 ? 'block' : 'add_shopping_cart' }}</mat-icon>
+              {{ producto.stock <= 0 ? 'Sin stock' : 'Agregar' }}
+            </button>
+          }
         </article>
       }
     </div>

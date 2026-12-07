@@ -1,11 +1,12 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { finalize } from 'rxjs';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { finalize, forkJoin } from 'rxjs';
 
 import { MaterialModule } from '../../../../shared/material/material.module';
-import { ProductoResumen } from '../../models/catalogo.models';
+import { CartStore } from '../../../carrito/store/cart.store';
+import { ProductoResumen, TiendaResumen } from '../../models/catalogo.models';
 import { CatalogoApiService } from '../../services/catalogo-api.service';
 
 @Component({
@@ -18,30 +19,61 @@ export class ProductosTiendaComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly catalogoApi = inject(CatalogoApiService);
   private readonly snackBar = inject(MatSnackBar);
+  readonly cart = inject(CartStore);
 
+  readonly tienda = signal<TiendaResumen | null>(null);
   readonly productos = signal<ProductoResumen[]>([]);
   readonly cargando = signal(true);
   readonly error = signal(false);
   readonly tiendaId = Number(this.route.snapshot.paramMap.get('tiendaId'));
 
   ngOnInit(): void {
-    this.cargarProductos();
+    this.cargarDatos();
   }
 
-  cargarProductos(): void {
+  cargarDatos(): void {
     this.cargando.set(true);
     this.error.set(false);
-    this.catalogoApi.obtenerProductos(this.tiendaId)
+    forkJoin({
+      tienda: this.catalogoApi.obtenerTienda(this.tiendaId),
+      productos: this.catalogoApi.obtenerProductos(this.tiendaId),
+    })
       .pipe(finalize(() => this.cargando.set(false)))
       .subscribe({
-        next: (productos) => this.productos.set(productos),
+        next: ({ tienda, productos }) => {
+          this.tienda.set(tienda);
+          this.productos.set(productos);
+        },
         error: () => this.error.set(true),
       });
   }
 
   agregarProducto(producto: ProductoResumen): void {
-    this.snackBar.open(`${producto.nombre} se agregó al pedido`, 'Cerrar', {
-      duration: 2800,
+    if (this.cart.perteneceAOtraTienda(this.tiendaId)) {
+      const reemplazar = window.confirm(
+        `Tu carrito tiene productos de "${this.cart.tiendaNombre()}". ¿Deseas vaciarlo y pedir en esta tienda?`,
+      );
+      if (!reemplazar) {
+        return;
+      }
+      this.cart.vaciar();
+    }
+
+    const nombreTienda = this.tienda()?.nombre ?? `Tienda #${this.tiendaId}`;
+    const agregado = this.cart.agregarProducto(this.tiendaId, nombreTienda, producto);
+    if (!agregado) {
+      this.snackBar.open('No hay más unidades disponibles en stock', 'Cerrar', {
+        duration: 2400,
+      });
+      return;
+    }
+    this.snackBar.open(`${producto.nombre} agregado al carrito`, 'Cerrar', {
+      duration: 2200,
     });
+  }
+
+  cambiarCantidad(productoId: number, delta: number): void {
+    const actual = this.cart.cantidadDeProducto(productoId);
+    this.cart.actualizarCantidad(productoId, actual + delta);
   }
 }

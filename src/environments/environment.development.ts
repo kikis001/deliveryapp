@@ -1,12 +1,23 @@
 export const environment = {
   production: false,
   api: {
-    baseUrl: 'http://localhost:8080/api',
+    baseUrl: 'http://localhost:8080/api/v1',
+    wsUrl: 'ws://localhost:8080/ws',
     endpoints: {
       autenticacion: {
-        registro: '/autenticacion/registro',
-        acceso: '/autenticacion/acceso',
+        registro: '/auth/registro',
+        acceso: '/auth/acceso',
       },
+      zona: '/zona',
+      archivos: '/archivos',
+      tiendas: '/tiendas',
+      productos: '/productos',
+      empleados: '/empleados',
+      direcciones: '/direcciones',
+      pedidos: '/pedidos',
+      reparto: '/reparto',
+      perfil: '/perfil',
+      pagos: '/pagos',
     },
   },
 } as const;
