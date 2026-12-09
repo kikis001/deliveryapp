@@ -10,10 +10,9 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
-import { finalize, map, switchMap } from 'rxjs';
+import { finalize, map } from 'rxjs';
 
 import { MaterialModule } from '../../../../shared/material/material.module';
 import {
@@ -21,7 +20,7 @@ import {
   SeleccionMapa,
 } from '../../../../shared/ui/mapa-selector/mapa-selector.component';
 import { RegistroErrorDialogComponent } from '../../components/registro-error-dialog/registro-error-dialog.component';
-import { RolRegistro } from '../../models/auth.models';
+import { RolRegistro, VerificacionCorreoPendiente } from '../../models/auth.models';
 import { AuthApiService } from '../../services/auth-api.service';
 
 const contrasenasIguales: ValidatorFn = (
@@ -62,7 +61,6 @@ export class RegistroComponent {
   private readonly formBuilder = inject(FormBuilder);
   private readonly authApi = inject(AuthApiService);
   private readonly router = inject(Router);
-  private readonly snackBar = inject(MatSnackBar);
   private readonly dialog = inject(MatDialog);
   private readonly breakpointObserver = inject(BreakpointObserver);
 
@@ -254,6 +252,9 @@ export class RegistroComponent {
   }
 
   registrar(): void {
+    if (this.enviando()) {
+      return;
+    }
     if (this.registroForm.invalid) {
       this.registroForm.markAllAsTouched();
       return;
@@ -293,21 +294,14 @@ export class RegistroComponent {
 
     this.authApi
       .registrar(solicitud)
-      .pipe(
-        switchMap((respuestaRegistro) =>
-          this.authApi
-            .acceder({
-              email: solicitud.email,
-              contrasena: solicitud.contrasena,
-            })
-            .pipe(map(() => respuestaRegistro)),
-        ),
-        finalize(() => this.enviando.set(false)),
-      )
+      .pipe(finalize(() => this.enviando.set(false)))
       .subscribe({
         next: (respuesta) => {
-          this.snackBar.open(respuesta.mensaje, 'Cerrar', { duration: 3500 });
-          void this.router.navigateByUrl('/home', { replaceUrl: true });
+          const state: VerificacionCorreoPendiente = {
+            verificacionCorreoId: respuesta.verificacionCorreoId,
+            email: respuesta.email,
+          };
+          void this.router.navigate(['/auth/verificar-correo'], { state, replaceUrl: true });
         },
         error: (respuesta) => {
           const mensaje =

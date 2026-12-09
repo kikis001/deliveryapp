@@ -9,8 +9,7 @@ export const errorInterceptor: HttpInterceptorFn = (request, next) => {
   return next(request).pipe(
     catchError((error: HttpErrorResponse) => {
       const esAuth =
-        request.url.includes('/auth/registro') ||
-        request.url.includes('/auth/acceso') ||
+        request.url.includes('/auth/') ||
         request.url.includes('/autenticacion/');
 
       if (!esAuth && error.status !== 401) {

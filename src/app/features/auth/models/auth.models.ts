@@ -36,6 +36,12 @@ export interface RespuestaRegistro {
   email: string;
   rol: RolRegistro;
   mensaje: string;
+  verificacionCorreoId: string;
+}
+
+export interface VerificacionCorreoPendiente {
+  verificacionCorreoId: string;
+  email: string;
 }
 
 export interface SolicitudAcceso {

@@ -16,6 +16,14 @@ export const AUTH_ROUTES: Routes = [
     title: 'Crear cuenta | Delivery',
   },
   {
+    path: 'verificar-correo',
+    loadComponent: () =>
+      import('./pages/verificar-correo/verificar-correo.component').then(
+        (m) => m.VerificarCorreoComponent,
+      ),
+    title: 'Verificar correo | Delivery',
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'login',

@@ -19,7 +19,6 @@ export interface RegistroErrorDialogData {
 
     <mat-dialog-content>
       <p>{{ data.mensaje }}</p>
-      <p class="dialog-hint">Revisa el dato e inténtalo nuevamente.</p>
     </mat-dialog-content>
 
     <mat-dialog-actions align="end">
@@ -60,12 +59,6 @@ export interface RegistroErrorDialogData {
     mat-dialog-content p {
       margin: 0;
       line-height: 1.5;
-    }
-
-    .dialog-hint {
-      margin-top: 8px !important;
-      color: #687386;
-      font-size: .9rem;
     }
 
     mat-dialog-actions {

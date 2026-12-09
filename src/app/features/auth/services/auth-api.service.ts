@@ -27,6 +27,19 @@ export class AuthApiService {
     );
   }
 
+  verificarCorreo(verificacionCorreoId: string, codigo: string) {
+    return this.http.post<void>(`${this.apiUrl}${this.endpoints.verificarCorreo}`, {
+      verificacionCorreoId,
+      codigo,
+    });
+  }
+
+  reenviarCodigo(verificacionCorreoId: string) {
+    return this.http.post<void>(`${this.apiUrl}${this.endpoints.reenviarCodigo}`, {
+      verificacionCorreoId,
+    });
+  }
+
   acceder(solicitud: SolicitudAcceso) {
     return this.http
       .post<RespuestaAutenticacion>(

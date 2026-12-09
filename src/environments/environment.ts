@@ -10,6 +10,8 @@ export const environment = {
       autenticacion: {
         registro: '/auth/registro',
         acceso: '/auth/acceso',
+        verificarCorreo: '/auth/verificar-correo',
+        reenviarCodigo: '/auth/reenviar-codigo',
       },
       zona: '/zona',
       archivos: '/archivos',

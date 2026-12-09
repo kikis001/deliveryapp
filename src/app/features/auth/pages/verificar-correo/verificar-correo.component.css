@@ -1,0 +1,31 @@
+.verificacion-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f5f7fc;
+}
+
+.verificacion-card {
+  width: min(100%, 480px);
+  background: #fff;
+}
+
+.verificacion-card mat-form-field {
+  width: 100%;
+}
+
+.verificacion-card strong {
+  overflow-wrap: anywhere;
+}
+
+.verificacion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.form-error {
+  color: #b3261e;
+}
